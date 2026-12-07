@@ -1909,7 +1909,92 @@
     .rhythm-game-header {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 22px;
+      margin: 0 auto 18px;
+    }
+
+    /* Thanh chọn 3 màn chơi Song lang */
+    .rhythm-levels-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto 18px;
+    }
+
+    @media (min-width: 640px) {
+      .rhythm-levels-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rhythm-level-tab {
+      background: var(--bg-card);
+      border: 1.5px solid var(--wood-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .rhythm-level-tab:hover {
+      border-color: var(--lotus-border);
+      transform: translateY(-2px);
+    }
+
+    .rhythm-level-tab.active {
+      background: #FFF8F9;
+      border-color: var(--lotus-primary);
+      box-shadow: 0 8px 20px rgba(158, 58, 77, 0.14);
+    }
+
+    .rl-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rl-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lotus-primary);
+    }
+
+    .rl-stars {
+      font-size: 0.85rem;
+      color: var(--gold-accent);
+      letter-spacing: 1px;
+    }
+
+    .rl-name {
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      line-height: 1.2;
+    }
+
+    .rl-sub {
+      font-size: 0.76rem;
+      color: var(--wood-soft);
+    }
+
+    .rhythm-level-brief {
+      max-width: 620px;
+      margin: 0 auto 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--wood-main);
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px dashed var(--wood-border);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
     }
 
     .rhythm-score-pill {
@@ -1930,8 +2015,52 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      max-width: 560px;
+      max-width: 620px;
       margin: 0 auto 14px;
+    }
+
+    .beat-node.hit-done {
+      border-style: solid;
+      border-color: #1E6B38;
+      background: #E8F6EC;
+    }
+
+    .beat-node.hit-done .beat-node-num,
+    .beat-node.hit-done .beat-node-note {
+      color: #18582D;
+    }
+
+    .beat-node.blind-dim {
+      opacity: 0.35;
+      filter: blur(0.4px);
+    }
+
+    .rhythm-cursor-fill.blind-fade {
+      opacity: 0.06;
+      transition: opacity 0.45s ease;
+    }
+
+    .rhythm-next-btn {
+      margin-top: 6px;
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--wood-dark);
+      color: var(--bg-ivory);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .rhythm-next-btn.show {
+      display: inline-flex;
+    }
+
+    .rhythm-next-btn:hover {
+      background: var(--lotus-primary);
     }
 
     .beat-node {
@@ -2286,6 +2415,317 @@
       text-align: center;
     }
 
+    .btn-hang-tree {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #2D5A3C 0%, #1E442B 100%);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 22px rgba(30, 68, 43, 0.26);
+      transition: var(--transition);
+      margin-top: 14px;
+    }
+
+    .btn-hang-tree:hover,
+    .btn-hang-tree:active {
+      background: linear-gradient(135deg, #234930 0%, #163320 100%);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       CÂY TRI ÂM MIỆT VƯỜN (TREO THIỆP TRÊN NHÁNH CÂY CHO DU KHÁCH & NGHỆ NHÂN ĐỌC)
+       ========================================================================== */
+    .tribute-tree-card {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--wood-border);
+      border-radius: var(--radius-lg);
+      padding: 26px 18px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .tree-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tree-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: #EAF4EC;
+      border: 1px solid rgba(45, 90, 60, 0.25);
+      color: #1F5130;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tree-canopy-stage {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(255, 248, 224, 0.95) 0%, rgba(250, 232, 190, 0.35) 22%, transparent 48%),
+        linear-gradient(180deg, #FBF3E4 0%, #F3E2C6 65%, #E4CCA8 88%, #CFAF87 100%);
+      border: 1.5px solid rgba(115, 87, 68, 0.22);
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(255, 253, 249, 0.65);
+    }
+
+    @media (min-width: 768px) {
+      .tree-canopy-stage {
+        height: 540px;
+      }
+      .tribute-tree-card {
+        padding: 32px 30px;
+      }
+    }
+
+    .tree-svg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .tree-tags-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    /* Thẻ thiệp treo đung đưa trên nhánh cây */
+    .tree-hanging-tag {
+      position: absolute;
+      transform: translate(-50%, 0);
+      transform-origin: top center;
+      width: 108px;
+      padding: 8px 8px 9px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EADF 100%);
+      border: 1.5px solid var(--lotus-primary);
+      box-shadow: 0 8px 18px rgba(42, 22, 10, 0.22);
+      text-align: center;
+      cursor: pointer;
+      animation: tagBreezeSway 4.4s ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+      transition: box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .tree-hanging-tag.theme-wood {
+      background: linear-gradient(180deg, #3A2317 0%, #24140C 100%);
+      border-color: #E0B667;
+      color: #FAF4EC;
+    }
+
+    /* Dây lụa đỏ treo thiệp lên cành cây */
+    .tree-hanging-tag::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -18px;
+      width: 2px;
+      height: 18px;
+      transform: translateX(-50%);
+      background: #9E3A4D;
+    }
+
+    /* Nút thắt hạt vàng đầu thẻ */
+    .tree-hanging-tag::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #D8AD5C;
+      border: 1.5px solid #7A2838;
+    }
+
+    .tree-hanging-tag:hover {
+      z-index: 10;
+      box-shadow: 0 12px 26px rgba(158, 58, 77, 0.38);
+      filter: brightness(1.03);
+    }
+
+    .tree-hanging-tag.just-hung {
+      z-index: 12;
+      box-shadow: 0 0 0 6px rgba(216, 173, 92, 0.48), 0 14px 28px rgba(158, 58, 77, 0.42);
+      animation: tagJustHungDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards, tagBreezeSway 3.2s ease-in-out 0.8s infinite alternate;
+    }
+
+    .tag-sender {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--lotus-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .tree-hanging-tag.theme-wood .tag-sender {
+      color: #F0C97D;
+    }
+
+    .tag-snippet {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--wood-dark);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tree-hanging-tag.theme-wood .tag-snippet {
+      color: #FAF4EC;
+    }
+
+    @media (max-width: 540px) {
+      .tree-hanging-tag {
+        width: 90px;
+        padding: 6px 6px 7px;
+      }
+      .tag-snippet {
+        font-size: 0.72rem;
+      }
+    }
+
+    @keyframes tagBreezeSway {
+      0% { transform: translate(-50%, 0) rotate(-2.6deg); }
+      100% { transform: translate(-50%, 0) rotate(2.6deg); }
+    }
+
+    @keyframes tagJustHungDrop {
+      0% { opacity: 0; transform: translate(-50%, -28px) scale(0.82); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .tree-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--wood-soft);
+    }
+
+    .tree-branch-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sổ đọc chữ lớn cho Nghệ nhân & Du khách */
+    .artisan-guestbook-wrap {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--wood-border);
+    }
+
+    .guestbook-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .guestbook-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .guestbook-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .guestbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .guestbook-note-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--wood-border);
+      border-left: 4px solid var(--lotus-primary);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .guestbook-note-card.theme-wood {
+      border-left-color: var(--gold-accent);
+    }
+
+    .guestbook-note-card:hover {
+      background: #FFF;
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .gb-quote {
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: var(--wood-dark);
+      margin-bottom: 8px;
+    }
+
+    .gb-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--wood-soft);
+      font-weight: 600;
+    }
+
+    .gb-sender {
+      color: var(--lotus-primary);
+    }
+
+    .modal-card-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-card-nav button {
+      flex: 1;
+    }
+
     /* ==========================================================================
        CHÂN TRANG (FOOTER) & NÚT VỀ ĐẦU TRANG
        ========================================================================== */
@@ -2571,6 +3011,11 @@
               </div>
             </div>
 
+            <button type="button" class="btn-hang-tree" id="pcHangOnTreeBtn">
+              <span>🌿</span>
+              <span data-i18n="pcHangTreeBtn">Gửi & Treo lên Cây Tri Âm</span>
+            </button>
+
             <div class="pc-actions-row">
               <button type="button" class="btn-primary" id="pcDownloadBtn">
                 <span>⬇</span>
@@ -2589,6 +3034,85 @@
             </div>
             <div class="pc-status-toast" id="pcStatusToast" aria-live="polite"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- CÂY TRI ÂM MIỆT VƯỜN (TREO THIỆP ĐỂ DU KHÁCH & NGHỆ NHÂN CÙNG ĐỌC) -->
+      <div class="tribute-tree-card reveal" id="tributeTreeCard">
+        <div class="tree-top-bar">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:8px" data-i18n="treeEyebrow">Vườn cây di sản • Kết nối tri âm</span>
+            <h2 class="section-title" style="margin-bottom:6px" data-i18n="treeTitle">Cây Tri Âm Cồn Thới Sơn</h2>
+            <p class="section-desc" data-i18n="treeDesc"></p>
+          </div>
+          <div class="tree-count-badge">
+            <span>🌳</span>
+            <span id="treeTotalCountText"></span>
+          </div>
+        </div>
+
+        <div class="tree-canopy-stage" id="treeCanopyStage">
+          <!-- Tranh minh họa SVG Cây cổ thụ miệt vườn bên sông Tiền -->
+          <svg class="tree-svg-art" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Bóng nước sông Tiền xa xa -->
+            <path d="M0 490 Q250 472 500 488 T1000 482 L1000 560 L0 560 Z" fill="#C9A87C" opacity="0.45"/>
+            <path d="M0 515 Q300 498 620 516 T1000 510 L1000 560 L0 560 Z" fill="#B58E5E" opacity="0.55"/>
+
+            <!-- Tán lá miệt vườn ấm áp phía sau -->
+            <ellipse cx="500" cy="185" rx="370" ry="150" fill="#5D7A52" opacity="0.22"/>
+            <ellipse cx="265" cy="235" rx="210" ry="115" fill="#4A6B46" opacity="0.28"/>
+            <ellipse cx="735" cy="230" rx="220" ry="118" fill="#4A6B46" opacity="0.28"/>
+            <ellipse cx="500" cy="155" rx="275" ry="122" fill="#3D5E3A" opacity="0.32"/>
+
+            <!-- Bộ rễ & thân gỗ cổ thụ vững chãi -->
+            <path d="M445 535 Q472 440 468 320 Q466 250 430 215 L455 205 Q492 248 500 248 Q510 248 545 205 L568 215 Q532 255 530 325 Q528 442 562 535 Q502 522 445 535 Z" fill="#5A3925"/>
+            <path d="M402 545 Q448 510 468 455 L488 475 Q460 528 422 550 Z" fill="#4B2F1E"/>
+            <path d="M598 545 Q552 510 530 455 L512 475 Q540 528 578 550 Z" fill="#4B2F1E"/>
+
+            <!-- Các nhánh cành vươn rộng để treo thiệp -->
+            <path d="M482 268 Q365 210 140 225" fill="none" stroke="#5A3925" stroke-width="18" stroke-linecap="round"/>
+            <path d="M330 225 Q245 155 155 148" fill="none" stroke="#5A3925" stroke-width="12" stroke-linecap="round"/>
+            <path d="M395 238 Q360 145 315 108" fill="none" stroke="#5A3925" stroke-width="11" stroke-linecap="round"/>
+            <path d="M495 248 Q492 145 485 88" fill="none" stroke="#5A3925" stroke-width="13" stroke-linecap="round"/>
+            <path d="M518 265 Q645 205 865 222" fill="none" stroke="#5A3925" stroke-width="18" stroke-linecap="round"/>
+            <path d="M665 224 Q748 152 845 145" fill="none" stroke="#5A3925" stroke-width="12" stroke-linecap="round"/>
+            <path d="M602 238 Q645 145 695 108" fill="none" stroke="#5A3925" stroke-width="11" stroke-linecap="round"/>
+            <path d="M472 312 Q320 302 185 332" fill="none" stroke="#5A3925" stroke-width="11" stroke-linecap="round"/>
+            <path d="M528 312 Q682 300 820 330" fill="none" stroke="#5A3925" stroke-width="11" stroke-linecap="round"/>
+
+            <!-- Cụm lá non & búp sen hồng điểm xuyết trên cành -->
+            <circle cx="155" cy="145" r="46" fill="#5A7D4C" opacity="0.45"/>
+            <circle cx="315" cy="105" r="54" fill="#688B56" opacity="0.45"/>
+            <circle cx="490" cy="88" r="62" fill="#5A7D4C" opacity="0.45"/>
+            <circle cx="695" cy="108" r="54" fill="#688B56" opacity="0.45"/>
+            <circle cx="842" cy="146" r="48" fill="#5A7D4C" opacity="0.45"/>
+            <circle cx="145" cy="228" r="44" fill="#6D8F5B" opacity="0.42"/>
+            <circle cx="858" cy="225" r="44" fill="#6D8F5B" opacity="0.42"/>
+            <!-- Nụ hoa hồng sen điểm nhẹ -->
+            <circle cx="235" cy="168" r="6" fill="#C95B72" opacity="0.8"/>
+            <circle cx="425" cy="118" r="7" fill="#C95B72" opacity="0.8"/>
+            <circle cx="585" cy="122" r="6" fill="#C95B72" opacity="0.8"/>
+            <circle cx="772" cy="165" r="7" fill="#C95B72" opacity="0.8"/>
+            <circle cx="348" cy="272" r="5" fill="#E0B667" opacity="0.9"/>
+            <circle cx="655" cy="268" r="5" fill="#E0B667" opacity="0.9"/>
+          </svg>
+
+          <!-- Lớp chứa các thẻ thiệp đung đưa trên cành -->
+          <div class="tree-tags-layer" id="treeTagsLayer"></div>
+        </div>
+
+        <div class="tree-hint-bar">
+          <span data-i18n="treeClickHint">💡 Chạm vào bất kỳ tấm thiệp nào đang đung đưa trên nhánh cây để mở đọc trọn vẹn.</span>
+          <div class="tree-branch-pager" id="treeBranchPager"></div>
+        </div>
+
+        <!-- Sổ đọc chữ lớn bên dưới giúp các cô chú nghệ nhân đọc dễ dàng -->
+        <div class="artisan-guestbook-wrap">
+          <div class="guestbook-header">
+            <h3 class="guestbook-title" data-i18n="guestbookTitle">📖 Sổ Tri Âm chữ lớn (Dành cho Nghệ nhân & Du khách cùng đọc)</h3>
+            <button type="button" class="pc-preset-chip" id="writeAnotherWishBtn" data-i18n="writeWishJumpBtn">+ Viết thêm thiệp mới ↑</button>
+          </div>
+          <div class="guestbook-grid" id="artisanGuestbookGrid"></div>
         </div>
       </div>
     </section>
@@ -2628,48 +3152,41 @@
 
       <div class="cards-grid" id="instrumentsGrid"></div>
 
-      <!-- TÍNH NĂNG #1: MINI-GAME GÕ SONG LANG ĐÚNG NHỊP CHÓT -->
+      <!-- TÍNH NĂNG #1: MINI-GAME GÕ SONG LANG 3 MÀN CHƠI -->
       <div class="rhythm-game-card" id="songLangGameCard">
         <div class="rhythm-game-header">
           <span class="section-eyebrow" data-i18n="gameEyebrow">Trải nghiệm tương tác</span>
-          <h2 class="section-title" data-i18n="gameTitle">Thử tài gõ Song lang đúng nhịp chót</h2>
+          <h2 class="section-title" data-i18n="gameTitle">Thử tài gõ Song lang đúng nhịp</h2>
           <p class="section-desc" style="margin:0 auto" data-i18n="gameDesc"></p>
           <div class="rhythm-score-pill">
             <span>🏆</span>
-            <span data-i18n="gameScoreLabel">Số lần chuẩn nhịp:</span>
+            <span data-i18n="gameScoreLabel">Điểm chuẩn nhịp tích lũy:</span>
             <strong id="gamePerfectCount">0</strong>
           </div>
         </div>
 
-        <div class="rhythm-beats-row" id="rhythmBeatsRow">
-          <div class="beat-node" data-beat-idx="1">
-            <div class="beat-node-num" data-i18n="gameBeat1">Nhịp 1</div>
-            <div class="beat-node-note">Xang</div>
-          </div>
-          <div class="beat-node" data-beat-idx="2">
-            <div class="beat-node-num" data-i18n="gameBeat2">Nhịp 2</div>
-            <div class="beat-node-note">Xê</div>
-          </div>
-          <div class="beat-node" data-beat-idx="3">
-            <div class="beat-node-num" data-i18n="gameBeat3">Nhịp 3</div>
-            <div class="beat-node-note">Xự</div>
-          </div>
-          <div class="beat-node target-beat" data-beat-idx="4">
-            <div class="beat-node-num" data-i18n="gameBeat4">🎯 Nhịp chót</div>
-            <div class="beat-node-note">HÒ!</div>
-          </div>
-        </div>
+        <!-- Bộ chọn 3 màn chơi nâng cấp -->
+        <div class="rhythm-levels-bar" id="rhythmLevelsBar" role="tablist"></div>
+        <div class="rhythm-level-brief" id="rhythmLevelBrief"></div>
 
-        <div class="rhythm-timeline-bar" aria-hidden="true">
-          <div class="rhythm-target-zone"></div>
+        <!-- Ô nhịp động theo từng màn (4 nhịp hoặc 8 nhịp) -->
+        <div class="rhythm-beats-row" id="rhythmBeatsRow"></div>
+
+        <div class="rhythm-timeline-bar" id="rhythmTimelineBar" aria-hidden="true">
+          <div id="rhythmTargetZonesWrap"></div>
           <div class="rhythm-cursor-fill" id="rhythmCursorFill"></div>
         </div>
 
         <div class="songlang-pad-stage">
-          <button type="button" class="btn-primary" id="gameStartPhraseBtn">
-            <span id="gameStartIcon">▶</span>
-            <span id="gameStartText" data-i18n="gameStartBtn">Bắt đầu câu đờn</span>
-          </button>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+            <button type="button" class="btn-primary" id="gameStartPhraseBtn">
+              <span id="gameStartIcon">▶</span>
+              <span id="gameStartText" data-i18n="gameStartBtn">Bắt đầu câu đờn</span>
+            </button>
+            <button type="button" class="rhythm-next-btn" id="gameNextLevelBtn">
+              <span data-i18n="gameNextLevelBtn">Qua màn tiếp theo →</span>
+            </button>
+          </div>
 
           <button type="button" class="songlang-tap-pad" id="gameSongLangPad" aria-label="Gõ Song lang">
             <img id="gameSongLangImg" class="songlang-pad-img" src="" alt="Song lang" />
@@ -2707,10 +3224,13 @@
 
       <div class="game-promo-strip" style="margin-top:28px">
         <div class="game-promo-info">
-          <h3 data-i18n="artisanToPostcardTitle">Gửi lời tri âm đến các nghệ nhân giữ lửa</h3>
+          <h3 data-i18n="artisanToPostcardTitle">Cây Tri Âm & Lời chúc gửi nghệ nhân giữ lửa</h3>
           <p data-i18n="artisanToPostcardDesc"></p>
         </div>
-        <button type="button" class="btn-primary" id="artisanJumpPostcardBtn" data-i18n="artisanToPostcardBtn">Tạo thiệp lưu niệm số →</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" class="btn-primary" id="artisanJumpTreeBtn" data-i18n="artisanViewTreeBtn">🌳 Đọc thiệp trên Cây Tri Âm</button>
+          <button type="button" class="btn-secondary" id="artisanJumpPostcardBtn" data-i18n="artisanToPostcardBtn">Viết thiệp mới →</button>
+        </div>
       </div>
     </section>
 
@@ -2855,54 +3375,71 @@
           footerUnitValue: "Nguyễn Huỳnh Thanh Hoài, Lê Nguyễn Ngọc Giàu, Nguyễn Trần Mai Phương – Trường Đại học Tiền Giang",
           footerDemoDisclaimer: "Bản demo phục vụ cuộc thi – nội dung đang hoàn thiện",
 
-          // Mini-game Song lang
-          gameEyebrow: "Trải nghiệm tương tác • Cầm trịch nhịp phách",
-          gamePromoTitle: "Thử tài gõ Song lang đón chữ Hò nhịp chót",
-          gamePromoDesc: "Trong Đờn ca tài tử, người sành nghe đón đúng chữ Hò dứt câu để nhịp Song lang. Hãy thử lắng nghe 4 nhịp đờn và gõ xem bạn có chuẩn nhịp tài tử không nhé!",
-          gamePromoBtn: "Thử gõ nhịp ngay →",
-          gameTitle: "Thử tài gõ Song lang đúng nhịp chót",
-          gameDesc: "Bấm 'Bắt đầu câu đờn', lắng nghe tiếng đờn lướt qua 3 nhịp (Xang – Xê – Xự) và chạm vào chiếc Song lang ngay khi chữ HÒ ngân lên ở nhịp thứ 4!",
-          gameScoreLabel: "Lần gõ chuẩn nhịp:",
-          gameBeat1: "Nhịp 1",
-          gameBeat2: "Nhịp 2",
-          gameBeat3: "Nhịp 3",
-          gameBeat4: "🎯 Nhịp chót",
-          gameStartBtn: "Bắt đầu câu đờn",
-          gamePlayingBtn: "Đang đờn... Đón nhịp 4!",
-          gameRetryBtn: "Đờn lại câu mới",
+          // Mini-game Song lang (3 màn chơi nâng cấp)
+          gameEyebrow: "Trải nghiệm tương tác • 3 Cấp độ Cầm trịch",
+          gamePromoTitle: "Thử tài gõ Song lang qua 3 màn chơi nâng cấp",
+          gamePromoDesc: "Từ nhịp đơn điệu Bắc rộn ràng, nhịp đôi 2 khuôn liên hoàn đến màn cảm âm Hơi Oán ẩn đèn dẫn nhịp – thử xem bạn đạt mấy sao tài tử nhé!",
+          gamePromoBtn: "Vào thử 3 màn chơi →",
+          gameTitle: "Thử tài gõ Song lang đúng nhịp",
+          gameDesc: "Chọn 1 trong 3 màn chơi từ dễ đến khó bên dưới, lắng nghe câu đờn và chạm vào chiếc Song lang đúng vào các ô nhịp có biểu tượng 🎯!",
+          gameScoreLabel: "Điểm chuẩn nhịp tích lũy:",
+          gameBeatPrefix: "Nhịp",
+          gameTargetPrefix: "🎯 Gõ",
+          gameStartBtn: "Bắt đầu màn chơi",
+          gamePlayingBtn: "Đang đờn... Canh nhịp 🎯!",
+          gameRetryBtn: "Chơi lại màn này",
+          gameNextLevelBtn: "Qua màn tiếp theo →",
           gameTapPadLabel: "Chạm gõ 'Cắc!'",
-          gameIdleHint: "💡 Bạn có thể chạm thử vào chiếc Song lang bất cứ lúc nào để nghe âm thật, rồi bấm 'Bắt đầu câu đờn' để tính nhịp!",
-          gameListeningHint: "🎶 Lắng nghe tiếng đờn... Chuẩn bị gõ ngay khi vạch sáng chạm vùng 🎯 HÒ (Nhịp 4)!",
-          gamePerfectMsg: "🏆 Chuẩn nhịp tài tử! Bạn đón trúng chữ Hò nhịp chót (lệch {ms}ms) – đúng chất tri âm sành điệu!",
-          gameGoodEarlyMsg: "✨ Khá sát nhịp! Bạn gõ hơi sớm {ms}ms. Đợi chữ Xự lướt êm xuống chữ Hò thêm chút nữa là tuyệt đối!",
-          gameGoodLateMsg: "✨ Khá sát nhịp! Bạn gõ hơi trễ {ms}ms. Bấm dứt khoát ngay khi chữ Hò vừa chạm nhịp 4 nhé!",
-          gameMissEarlyMsg: "💡 Hơi vội rồi (sớm {ms}ms – rơi vào nhịp ngoại). Hãy đợi đủ 3 nhịp Xang – Xê – Xự rồi gõ ngay nhịp thứ 4 nhé!",
-          gameMissLateMsg: "💡 Qua mất nhịp chót rồi! Hãy thử lại và chạm vào Song lang ngay khi ô '🎯 Nhịp chót HÒ!' sáng lên nhé.",
+          gameIdleHint: "💡 Chạm thử chiếc Song lang bất cứ lúc nào để nghe âm thật, rồi bấm 'Bắt đầu màn chơi' để chinh phục 3 sao!",
+          gameListeningHint: "🎶 Đang đờn... Hãy chạm Song lang ngay khi vạch sáng đi vào vùng đích 🎯!",
+          gameBlindListeningHint: "👂 Vạch dẫn nhịp đã ẩn! Hãy nhắm mắt lắng nghe tiếng đờn lướt Xang – Xự đáp xuống chữ HÒ để gõ nhịp chót!",
+          gameComboHit1: "✓ Chuẩn nhịp khuôn đầu ({ms}ms)! Giữ vững tai nghe đón tiếp nhịp chót cuối bài nhé...",
+          gameComboGood1: "✨ Khá sát nhịp đầu ({ms}ms)! Chuẩn bị đón nhịp gõ thứ 2 ở cuối câu...",
+          gamePerfectMsg: "🏆 Tuyệt đỉnh ({stars})! Bạn gõ chuẩn xác {hits} (sai số trung bình {ms}ms) – xứng danh Tri Âm Cầm Trịch!",
+          gameGoodMsg: "✨ Khá tốt ({stars})! Bạn đón trúng {hits} (lệch trung bình {ms}ms). Thử thêm lần nữa để đạt trọn 3 sao nhé!",
+          gameMissEarlyMsg: "💡 Hơi vội rồi (sớm {ms}ms – rơi vào nhịp ngoại). Hãy đợi tiếng đờn chạm đúng ô 🎯 rồi mới nhấn Song lang nhé!",
+          gameMissLateMsg: "💡 Lỡ nhịp gõ 🎯 rồi! Hãy bấm 'Chơi lại màn này' và lắng nghe kỹ đà rơi về chữ trụ cuối khuôn nhé.",
 
-          // Thiệp lưu niệm số & Lời tri âm
+          // Thiệp lưu niệm số & Cây Tri Âm Cồn Thới Sơn
           pcEyebrow: "Lan tỏa di sản số • Check-in Cồn Thới Sơn",
-          pcTitle: "Thiệp lưu niệm số & Lời tri âm gửi nghệ nhân",
-          pcDesc: "Gửi một lời chúc đến những người giữ hồn tiếng đờn và tải ngay tấm thiệp lưu niệm số mang dấu ấn Cồn Thới Sơn để chia sẻ cùng bạn bè.",
-          pcNameLabel: "Tên người gửi (hiển thị trên thiệp)",
-          pcNamePlaceholder: "Nhập tên của bạn (ví dụ: Minh Anh – Du khách trẻ)",
+          pcTitle: "Viết Thiệp lưu niệm số & Treo lên Cây Tri Âm",
+          pcDesc: "Viết đôi dòng cảm nhận gửi đến các nghệ nhân giữ lửa, bấm treo thiệp lên nhánh Cây Tri Âm để mọi người và nghệ nhân cùng đọc, hoặc tải ảnh sắc nét về điện thoại.",
+          pcNameLabel: "Tên người gửi (hiển thị trên thiệp & nhánh cây)",
+          pcNamePlaceholder: "Nhập tên của bạn (ví dụ: Minh Anh – Du khách TP.HCM)",
           pcDefaultSender: "Một người bạn tri âm",
           pcPresetLabel: "Chọn nhanh lời tri âm gợi ý:",
-          pcMsgLabel: "Lời nhắn tri âm trên thiệp:",
+          pcMsgLabel: "Lời nhắn tri âm của bạn:",
           pcThemeLabel: "Chọn phong cách màu thiệp:",
           pcThemeLotus: "Hồng Sen Trầm",
           pcThemeWood: "Nâu Gỗ Hoàng Kim",
-          pcDownloadBtn: "Tải thiệp (.PNG)",
-          pcShareBtn: "Chia sẻ thiệp",
+          pcHangTreeBtn: "Gửi & Treo thiệp lên Cây Tri Âm",
+          pcDownloadBtn: "Tải ảnh (.PNG)",
+          pcShareBtn: "Chia sẻ mạng xã hội",
           pcSavedToast: "✓ Đã xuất ảnh thiệp lưu niệm sắc nét (1080×1350)!",
           pcSharedToast: "✓ Đã mở bảng chia sẻ thiệp lưu niệm!",
+          pcHungToast: "🌿 Đã treo thiệp của bạn lên nhánh chính Cây Tri Âm!",
           pcCanvasTopBadge: "DI SẢN VĂN HÓA PHI VẬT THỂ NHÂN LOẠI • UNESCO 2013",
           pcCanvasTitle: "GIỮ HỒN TIẾNG ĐỜN",
           pcCanvasSub: "Kỷ niệm hành trình lắng nghe Đờn ca tài tử tại Cồn Thới Sơn",
           pcCanvasSenderPrefix: "Thân gửi từ:",
           pcCanvasLocation: "Cồn Thới Sơn • Tiền Giang",
-          artisanToPostcardTitle: "Gửi lời tri âm đến các nghệ nhân giữ lửa",
-          artisanToPostcardDesc: "Lưu lại cảm xúc của bạn sau buổi thưởng thức bằng một tấm thiệp lưu niệm số trang trọng dành tặng các cô chú nghệ nhân.",
-          artisanToPostcardBtn: "Tạo thiệp lưu niệm số →",
+
+          treeEyebrow: "Vườn cây di sản • Kết nối du khách & nghệ nhân",
+          treeTitle: "Cây Tri Âm Cồn Thới Sơn",
+          treeDesc: "Mỗi tấm thiệp treo trên cành là một lời cảm ơn ấm áp gửi đến những nghệ nhân miệt vườn. Chạm vào bất kỳ thẻ nào trên cây để mở đọc trọn vẹn tấm thiệp.",
+          treeCountTpl: "{n} lời tri âm trên cây",
+          treeClickHint: "💡 Chạm vào bất kỳ tấm thiệp nào đang đung đưa trên nhánh cây để mở đọc to, rõ nét.",
+          treeBranchPageTpl: "Nhánh {cur}/{total}",
+          guestbookTitle: "📖 Sổ Tri Âm chữ lớn (Dành cho Nghệ nhân & Mọi người cùng đọc)",
+          writeWishJumpBtn: "+ Viết & treo thiệp mới ↑",
+          modalWishTitle: "Thiệp Tri Âm trên cây",
+          modalPrevWish: "← Thiệp trước",
+          modalNextWish: "Thiệp tiếp theo →",
+
+          artisanToPostcardTitle: "Cây Tri Âm & Lời chúc gửi nghệ nhân giữ lửa",
+          artisanToPostcardDesc: "Cùng đọc những tấm thiệp tri âm đang đung đưa trên nhánh cây miệt vườn hoặc tự tay viết thêm lời chúc mới gửi tặng các cô chú nghệ nhân.",
+          artisanViewTreeBtn: "🌳 Xem Cây Tri Âm",
+          artisanToPostcardBtn: "Viết thiệp mới →",
 
           labels: {
             name: "Tên gọi",
@@ -2994,35 +3531,36 @@
           footerUnitValue: "Nguyễn Huỳnh Thanh Hoài, Lê Nguyễn Ngọc Giàu, Nguyễn Trần Mai Phương – Tiền Giang University",
           footerDemoDisclaimer: "Competition demo version – content under completion",
 
-          // Song lang Rhythm Mini-game
-          gameEyebrow: "Interactive Challenge • Keeping the Master Beat",
-          gamePromoTitle: "Tap the Song Lang on the Final 'Hò' Beat",
-          gamePromoDesc: "In Đờn ca tài tử, seasoned listeners await the resolving 'Hò' note on the final beat to strike the Song lang. Test your Southern chamber rhythm!",
-          gamePromoBtn: "Play Rhythm Challenge →",
-          gameTitle: "Master the Final Song Lang Beat",
-          gameDesc: "Tap 'Start Phrase', listen as the lute plays through 3 beats (Xang – Xê – Xự), and strike the Song lang right as 'HÒ' lands on Beat 4!",
-          gameScoreLabel: "Perfect strikes:",
-          gameBeat1: "Beat 1",
-          gameBeat2: "Beat 2",
-          gameBeat3: "Beat 3",
-          gameBeat4: "🎯 Final Beat",
-          gameStartBtn: "Start Phrase",
-          gamePlayingBtn: "Listening... Catch Beat 4!",
-          gameRetryBtn: "Play Again",
+          // Song lang Rhythm Mini-game (3 Progressive Stages)
+          gameEyebrow: "Interactive Challenge • 3 Rhythm Stages",
+          gamePromoTitle: "Master the Song Lang Across 3 Progressive Stages",
+          gamePromoDesc: "Progress from a single bright Bắc cadence to double-phrase combos and an ear-only Oán master stage—earn all 3 stars!",
+          gamePromoBtn: "Play 3-Stage Challenge →",
+          gameTitle: "Master the Song Lang Beat",
+          gameDesc: "Choose from 3 progressive stages below, follow the lute phrasing, and tap the Song lang right on each 🎯 target beat!",
+          gameScoreLabel: "Total perfect strikes:",
+          gameBeatPrefix: "Beat",
+          gameTargetPrefix: "🎯 Strike",
+          gameStartBtn: "Start Stage",
+          gamePlayingBtn: "Playing... Catch 🎯!",
+          gameRetryBtn: "Retry Stage",
+          gameNextLevelBtn: "Next Stage →",
           gameTapPadLabel: "Tap 'Kop!'",
-          gameIdleHint: "💡 Tap the 3D Song lang anytime to hear its real wood click, then press 'Start Phrase' to test your timing!",
-          gameListeningHint: "🎶 Listen closely... Tap the Song lang right as the bar enters the 🎯 HÒ target zone (Beat 4)!",
-          gamePerfectMsg: "🏆 Spot-on Tài Tử rhythm! You hit the final 'Hò' beat within {ms}ms—just like a true connoisseur!",
-          gameGoodEarlyMsg: "✨ Very close! Just {ms}ms early. Let 'Xự' settle smoothly onto 'Hò' for a bullseye!",
-          gameGoodLateMsg: "✨ Very close! Just {ms}ms late. Strike decisively right as 'Hò' arrives on Beat 4!",
-          gameMissEarlyMsg: "💡 A bit too early ({ms}ms ahead). Wait through Beats 1–3 (Xang – Xê – Xự) and strike on Beat 4!",
-          gameMissLateMsg: "💡 Missed the final beat! Try again and tap right when '🎯 Final Beat HÒ!' lights up.",
+          gameIdleHint: "💡 Tap the 3D Song lang anytime to hear its real click, then press 'Start Stage' to earn up to 3 stars!",
+          gameListeningHint: "🎶 Listen closely... Strike the Song lang right as the bar enters each 🎯 target zone!",
+          gameBlindListeningHint: "👂 Visual guide faded! Trust your ears as 'Xang – Xự' resolves onto 'HÒ' to strike the final beat!",
+          gameComboHit1: "✓ Nailed the mid-phrase beat ({ms}ms)! Keep listening for the final 'Hò' cadence...",
+          gameComboGood1: "✨ Close on Beat 4 ({ms}ms)! Get ready for the final beat at the end of the phrase...",
+          gamePerfectMsg: "🏆 Superb ({stars})! You nailed {hits} (avg {ms}ms offset)—true Tài Tử connoisseur!",
+          gameGoodMsg: "✨ Well played ({stars})! Hit {hits} (avg {ms}ms offset). Try once more for all 3 stars!",
+          gameMissEarlyMsg: "💡 Too early ({ms}ms ahead). Wait until the melody lands squarely on the 🎯 beat!",
+          gameMissLateMsg: "💡 Missed the 🎯 target beat! Tap 'Retry Stage' and listen for the resolving cadence note.",
 
-          // Digital Keepsake Postcard
+          // Digital Keepsake Postcard & Tribute Tree
           pcEyebrow: "Share Living Heritage • Thới Sơn Keepsake",
-          pcTitle: "Digital Keepsake Postcard & Tribute to Artisans",
-          pcDesc: "Write a warm note for local cultural bearers and download a high-resolution Thới Sơn heritage postcard to keep or share.",
-          pcNameLabel: "Your Name (shown on postcard)",
+          pcTitle: "Write a Digital Postcard & Hang on the Tribute Tree",
+          pcDesc: "Write a warm note for local artisans, hang your card on the Tribute Tree branches for visitors and artisans to read together, or save as a crisp PNG.",
+          pcNameLabel: "Your Name (shown on card & tree branch)",
           pcNamePlaceholder: "Enter your name (e.g., Alex – Visitor)",
           pcDefaultSender: "A Kindred Listener",
           pcPresetLabel: "Quick tribute suggestions:",
@@ -3030,18 +3568,34 @@
           pcThemeLabel: "Choose postcard style:",
           pcThemeLotus: "Lotus Crimson",
           pcThemeWood: "Royal Wood & Gold",
+          pcHangTreeBtn: "Send & Hang on Tribute Tree",
           pcDownloadBtn: "Download (.PNG)",
-          pcShareBtn: "Share Postcard",
+          pcShareBtn: "Share Social",
           pcSavedToast: "✓ High-resolution postcard (1080×1350) downloaded!",
           pcSharedToast: "✓ Share sheet opened!",
+          pcHungToast: "🌿 Your tribute card is now swaying on the Tribute Tree!",
           pcCanvasTopBadge: "INTANGIBLE CULTURAL HERITAGE OF HUMANITY • UNESCO 2013",
           pcCanvasTitle: "SOUL OF SOUTHERN STRINGS",
           pcCanvasSub: "A keepsake from listening to Đờn ca tài tử at Thới Sơn Islet",
           pcCanvasSenderPrefix: "Warm regards from:",
           pcCanvasLocation: "Thới Sơn Islet • Tiền Giang, Vietnam",
-          artisanToPostcardTitle: "Send a Tribute to Heritage Bearers",
-          artisanToPostcardDesc: "Capture your impressions in a refined digital keepsake postcard honoring the master artisans.",
-          artisanToPostcardBtn: "Create Digital Postcard →",
+
+          treeEyebrow: "Living Orchard • Connecting Visitors & Artisans",
+          treeTitle: "Thới Sơn Tribute Tree",
+          treeDesc: "Every card swaying on these branches holds a heartfelt wish for the local artisans. Tap any hanging tag to open and read the full postcard.",
+          treeCountTpl: "{n} tributes on the tree",
+          treeClickHint: "💡 Tap any swaying card on the tree branches to open and read it in full view.",
+          treeBranchPageTpl: "Branch {cur}/{total}",
+          guestbookTitle: "📖 Large-Print Tribute Book (For Artisans & Visitors to Read Together)",
+          writeWishJumpBtn: "+ Write & hang a new card ↑",
+          modalWishTitle: "Tribute Card on the Tree",
+          modalPrevWish: "← Previous Card",
+          modalNextWish: "Next Card →",
+
+          artisanToPostcardTitle: "Tribute Tree & Wishes for Heritage Bearers",
+          artisanToPostcardDesc: "Read heartfelt cards swaying on the orchard Tribute Tree or write a new note of gratitude for the master artisans.",
+          artisanViewTreeBtn: "🌳 View Tribute Tree",
+          artisanToPostcardBtn: "Write New Card →",
 
           labels: {
             name: "Name",
@@ -3083,6 +3637,60 @@
           text: {
             vi: "Mong ngọn lửa Đờn ca tài tử Nam Bộ mãi ngân vang và chạm đến trái tim của thật nhiều bạn trẻ hôm nay.",
             en: "May the timeless melodies of Southern Đờn ca tài tử continue to resonate and inspire younger generations everywhere."
+          }
+        }
+      ],
+
+      // Các tấm thiệp mẫu ban đầu treo sẵn trên Cây Tri Âm (minh họa không gian cộng đồng cùng đọc)
+      initialTreeWishes: [
+        {
+          id: "seed-1",
+          theme: "lotus",
+          date: "06/12/2026",
+          sender: { vi: "Nhóm SV ĐH Tiền Giang", en: "Tiền Giang Univ. Students" },
+          message: {
+            vi: "Kính chúc các cô chú nghệ nhân Cồn Thới Sơn thật nhiều sức khỏe để giữ mãi hồn quê qua từng tiếng đờn, câu ca.",
+            en: "Wishing the master artisans of Thới Sơn Islet abundant health to keep our homeland's soul alive through every string and verse."
+          }
+        },
+        {
+          id: "seed-2",
+          theme: "wood",
+          date: "06/12/2026",
+          sender: { vi: "Du khách trẻ (Mẫu demo)", en: "Young Visitor (Demo)" },
+          message: {
+            vi: "Ngồi bên tách trà mật ong miệt vườn nghe tiếng đàn kìm, đàn tranh hòa quyện thật sự nổi da gà. Tự hào di sản Nam Bộ!",
+            en: "Sipping honey tea in the orchard while listening to the moon lute and zither weave together was unforgettable!"
+          }
+        },
+        {
+          id: "seed-3",
+          theme: "lotus",
+          date: "06/12/2026",
+          sender: { vi: "Khách tham quan miền Bắc (Mẫu)", en: "Visitor from Hanoi (Demo)" },
+          message: {
+            vi: "Nhờ quét mã QR mà lần đầu tiên mình phân biệt được hơi Bắc vui tươi và hơi Oán sâu lắng. Trải nghiệm rất tinh tế!",
+            en: "Scanning the QR guide helped me distinguish joyful Bắc melodies from poignant Oán bends for the very first time!"
+          }
+        },
+        {
+          id: "seed-4",
+          theme: "wood",
+          date: "06/12/2026",
+          sender: { vi: "Bạn trẻ yêu cổ nhạc (Mẫu)", en: "Youth Music Lover (Demo)" },
+          message: {
+            vi: "Mong ngày càng có thêm nhiều bạn trẻ đến Cồn Thới Sơn lắng nghe, học gõ nhịp song lang và yêu mến Đờn ca tài tử.",
+            en: "Hoping more young people visit Thới Sơn Islet to listen, tap the song lang beat, and cherish Đờn ca tài tử."
+          }
+        },
+        {
+          id: "seed-5",
+          theme: "lotus",
+          date: "06/12/2026",
+          sender: { vi: "Du khách quốc tế (Mẫu demo)", en: "International Guest (Demo)" },
+          message: {
+            vi: "Không gian biểu diễn mộc mạc, gần gũi không khoảng cách giữa người đờn và người nghe làm tôi vô cùng xúc động.",
+            en: "The intimate garden setting with no barrier between musicians and listeners touched my heart deeply."
           }
         }
       ],
@@ -5167,7 +5775,10 @@
     }
 
     /* =========================================================================
-       TÍNH NĂNG MỚI #1: MINI-GAME "THỬ TÀI GÕ SONG LANG ĐÚNG NHỊP CHÓT"
+       TÍNH NĂNG MỚI #1: MINI-GAME GÕ SONG LANG 3 MÀN CHƠI NÂNG CẤP
+       Màn 1: Nhập môn (Điệu Bắc 4 nhịp • 1 điểm gõ 🎯)
+       Màn 2: Nhịp đôi liên hoàn (8 nhịp 2 khuôn • 2 điểm gõ 🎯)
+       Màn 3: Tài tử tri âm (Hơi Oán cảm âm • 2 điểm gõ 🎯 + Ẩn vạch dẫn cuối câu)
        ========================================================================= */
     const SongLangRhythmGame = (function () {
       let audioCtx = null;
@@ -5179,8 +5790,137 @@
       let perfectScore = 0;
       let tapSliceIdx = 0;
 
-      const TARGET_MS = 2440;     // Nhịp 4 (Chữ Hò dứt câu)
-      const TOTAL_BAR_MS = 2980;  // Toàn bộ thanh chạy (2440 / 2980 ~ 82% ngay tâm vùng đích)
+      let currentLevelIdx = 0;
+      const levelStars = [0, 0, 0]; // Lưu số sao đạt được (0..3) của 3 màn
+      let nextTargetCursor = 0;
+      let hitOffsets = [];
+
+      const LEVELS = [
+        {
+          id: "lv1",
+          vi: {
+            badge: "Màn 1 • Dễ",
+            name: "Nhập môn Điệu Bắc",
+            sub: "4 nhịp • 1 lần gõ nhịp chót",
+            brief: "Làm quen nhịp chiếc: Lắng nghe 3 nhịp mở (Xang – Xê – Xự) trên thang ngũ cung Bắc tươi sáng và gõ Song lang đúng vào Nhịp 4 (🎯 HÒ!)."
+          },
+          en: {
+            badge: "Stage 1 • Easy",
+            name: "Bắc Mode Basics",
+            sub: "4 beats • 1 final strike",
+            brief: "Warm up with a bright 4-beat Bắc phrase (Xang – Xê – Xự) and strike the Song lang squarely on Beat 4 (🎯 HÒ!)."
+          },
+          totalMs: 2980,
+          blindAfterMs: 0,
+          targets: [{ beat: 4, ms: 2440, zoneWidthPct: 11 }],
+          beats: [
+            { idx: 1, note: "Xang" },
+            { idx: 2, note: "Xê" },
+            { idx: 3, note: "Xự" },
+            { idx: 4, note: "HÒ!", target: true }
+          ],
+          notes: [
+            { t: 0.16, f: 392.00, dur: 1.1, bend: 0.4, beat: 1 },
+            { t: 0.54, f: 493.88, dur: 0.7, bend: 0 },
+            { t: 0.92, f: 440.00, dur: 1.1, bend: 0, beat: 2 },
+            { t: 1.30, f: 392.00, dur: 0.8, bend: 0 },
+            { t: 1.68, f: 329.63, dur: 1.1, bend: 0.35, beat: 3 },
+            { t: 2.08, f: 392.00, dur: 0.65, bend: 0 },
+            { t: 2.44, f: 293.66, dur: 1.7, bend: 0, beat: 4 },
+            { t: 2.45, f: 146.83, dur: 1.8, bend: 0 }
+          ]
+        },
+        {
+          id: "lv2",
+          vi: {
+            badge: "Màn 2 • Vừa",
+            name: "Nhịp đôi liên hoàn",
+            sub: "8 nhịp • Gõ 2 khuôn liên tiếp",
+            brief: "Thử thách giữ nhịp xuyên suốt 2 khuôn câu: Bạn cần gõ Song lang chuẩn xác 2 lần ở Nhịp 4 (🎯 CỐNG!) và Nhịp 8 (🎯 HÒ!) trong cùng một lượt!"
+          },
+          en: {
+            badge: "Stage 2 • Medium",
+            name: "Double-Phrase Combo",
+            sub: "8 beats • 2 consecutive strikes",
+            brief: "Hold steady across two linked 4-beat phrases: strike accurately on BOTH Beat 4 (🎯 CỐNG!) and Beat 8 (🎯 HÒ!) in one run!"
+          },
+          totalMs: 5380,
+          blindAfterMs: 0,
+          targets: [
+            { beat: 4, ms: 2180, zoneWidthPct: 8.5 },
+            { beat: 8, ms: 4740, zoneWidthPct: 8.5 }
+          ],
+          beats: [
+            { idx: 1, note: "Hò" },
+            { idx: 2, note: "Xang" },
+            { idx: 3, note: "Xê" },
+            { idx: 4, note: "CỐNG!", target: true },
+            { idx: 5, note: "Líu" },
+            { idx: 6, note: "Xê" },
+            { idx: 7, note: "Xang–Xự" },
+            { idx: 8, note: "HÒ!", target: true }
+          ],
+          notes: [
+            { t: 0.14, f: 293.66, dur: 1.0, beat: 1 },
+            { t: 0.46, f: 329.63, dur: 0.7 },
+            { t: 0.82, f: 392.00, dur: 1.0, vib: 16, beat: 2 },
+            { t: 1.16, f: 440.00, dur: 0.7 },
+            { t: 1.50, f: 440.00, dur: 1.0, bend: 0.35, beat: 3 },
+            { t: 1.84, f: 587.33, dur: 0.65 },
+            { t: 2.18, f: 493.88, dur: 1.4, bend: 0.45, beat: 4 }, // Đích 1 (Cống)
+            { t: 2.76, f: 587.33, dur: 1.0, beat: 5 },
+            { t: 3.10, f: 659.25, dur: 0.65 },
+            { t: 3.42, f: 440.00, dur: 1.0, beat: 6 },
+            { t: 3.76, f: 392.00, dur: 0.75 },
+            { t: 4.08, f: 392.00, dur: 0.75, beat: 7 },
+            { t: 4.40, f: 329.63, dur: 0.75 },
+            { t: 4.74, f: 293.66, dur: 1.7, beat: 8 },             // Đích 2 (Hò)
+            { t: 4.75, f: 146.83, dur: 1.8 }
+          ]
+        },
+        {
+          id: "lv3",
+          vi: {
+            badge: "Màn 3 • Khó",
+            name: "Tài tử cảm âm Hơi Oán",
+            sub: "2 điểm gõ • Ẩn vạch dẫn cuối câu",
+            brief: "Đỉnh cao tri âm: Câu Hơi Oán chậm, nhấn luyến sâu. Sau Nhịp 5, vạch sáng sẽ mờ ẩn đi – hãy lắng nghe bằng tai tiếng đờn đáp về chữ HÒ để gõ nhịp chót!"
+          },
+          en: {
+            badge: "Stage 3 • Master",
+            name: "Blind-Ear Oán Cadence",
+            sub: "2 strikes • Guide fades at end",
+            brief: "True connoisseur test: Slow, expressive Oán bends. After Beat 5, the visual bar fades away—trust your ears to catch the final 'HÒ' beat!"
+          },
+          totalMs: 6760,
+          blindAfterMs: 3680,
+          targets: [
+            { beat: 4, ms: 2860, zoneWidthPct: 7.5 },
+            { beat: 8, ms: 6080, zoneWidthPct: 7.5 }
+          ],
+          beats: [
+            { idx: 1, note: "Xang" },
+            { idx: 2, note: "Oán" },
+            { idx: 3, note: "Líu" },
+            { idx: 4, note: "OÁN!", target: true },
+            { idx: 5, note: "Xê" },
+            { idx: 6, note: "Xang" },
+            { idx: 7, note: "Xự" },
+            { idx: 8, note: "HÒ!", target: true }
+          ],
+          notes: [
+            { t: 0.16, f: 392.00, dur: 1.6, vib: 38, beat: 1 },
+            { t: 1.06, f: 466.16, dur: 1.7, bend: 1.05, vib: 34, beat: 2 },
+            { t: 1.96, f: 587.33, dur: 1.3, beat: 3 },
+            { t: 2.86, f: 466.16, dur: 1.7, bend: 0.95, vib: 36, beat: 4 }, // Đích 1 (Chữ Oán)
+            { t: 3.56, f: 440.00, dur: 1.3, beat: 5 },
+            { t: 4.38, f: 392.00, dur: 1.6, vib: 40, beat: 6 },
+            { t: 5.24, f: 345.00, dur: 1.4, bend: 0.55, beat: 7 },
+            { t: 6.08, f: 293.66, dur: 1.8, beat: 8 },                      // Đích 2 (Chữ Hò - Ẩn đèn!)
+            { t: 6.10, f: 146.83, dur: 1.9 }
+          ]
+        }
+      ];
 
       function getCtx() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -5190,8 +5930,7 @@
         return audioCtx;
       }
 
-      // Gảy tiếng đờn câu 4 nhịp trong game
-      function playGameLuteNote(ctx, dest, freq, when, dur, vol = 0.56, bendSemis = 0) {
+      function playGameLuteNote(ctx, dest, freq, when, dur, vol = 0.56, bendSemis = 0, vibCents = 0) {
         const sr = ctx.sampleRate;
         const samples = Math.max(1024, Math.floor(sr * dur));
         const buf = ctx.createBuffer(1, samples, sr);
@@ -5218,8 +5957,20 @@
         src.buffer = buf;
         if (bendSemis !== 0) {
           src.playbackRate.setValueAtTime(1.0, when);
-          src.playbackRate.linearRampToValueAtTime(Math.pow(2, bendSemis / 12), when + 0.22);
-          src.playbackRate.linearRampToValueAtTime(1.0, when + 0.52);
+          src.playbackRate.linearRampToValueAtTime(Math.pow(2, bendSemis / 12), when + 0.24);
+          src.playbackRate.linearRampToValueAtTime(1.0, when + Math.min(dur * 0.85, 0.62));
+        }
+
+        if (vibCents > 0) {
+          const lfo = ctx.createOscillator();
+          const lg = ctx.createGain();
+          lfo.frequency.setValueAtTime(4.9, when);
+          lg.gain.setValueAtTime(0, when);
+          lg.gain.linearRampToValueAtTime(vibCents, when + 0.15);
+          lfo.connect(lg);
+          lg.connect(src.detune);
+          lfo.start(when);
+          lfo.stop(when + dur);
         }
 
         const g = ctx.createGain();
@@ -5233,6 +5984,66 @@
         src.stop(when + dur);
       }
 
+      function starsString(n) {
+        return "★".repeat(n) + "☆".repeat(Math.max(0, 3 - n));
+      }
+
+      function renderLevelUI() {
+        const t = SITE_DATA.ui[state.lang];
+        const lv = LEVELS[currentLevelIdx];
+
+        const barEl = document.getElementById("rhythmLevelsBar");
+        if (barEl) {
+          barEl.innerHTML = LEVELS.map((item, idx) => {
+            const d = item[state.lang];
+            const active = idx === currentLevelIdx ? "active" : "";
+            return `
+              <button type="button" class="rhythm-level-tab ${active}" data-game-level="${idx}">
+                <div class="rl-top-row">
+                  <span class="rl-badge">${escapeHtml(d.badge)}</span>
+                  <span class="rl-stars" aria-label="${levelStars[idx]} stars">${starsString(levelStars[idx])}</span>
+                </div>
+                <div class="rl-name">${escapeHtml(d.name)}</div>
+                <div class="rl-sub">${escapeHtml(d.sub)}</div>
+              </button>
+            `;
+          }).join("");
+        }
+
+        const briefEl = document.getElementById("rhythmLevelBrief");
+        if (briefEl) {
+          briefEl.textContent = lv[state.lang].brief;
+        }
+
+        const beatsEl = document.getElementById("rhythmBeatsRow");
+        if (beatsEl) {
+          beatsEl.innerHTML = lv.beats
+            .map((b) => {
+              const numLabel = b.target
+                ? `${t.gameTargetPrefix} ${b.idx}`
+                : `${t.gameBeatPrefix} ${b.idx}`;
+              return `
+                <div class="beat-node ${b.target ? "target-beat" : ""}" data-beat-idx="${b.idx}">
+                  <div class="beat-node-num">${escapeHtml(numLabel)}</div>
+                  <div class="beat-node-note">${escapeHtml(b.note)}</div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        const zonesWrap = document.getElementById("rhythmTargetZonesWrap");
+        if (zonesWrap) {
+          zonesWrap.innerHTML = lv.targets
+            .map((tg) => {
+              const centerPct = (tg.ms / lv.totalMs) * 100;
+              const leftPct = Math.max(0, centerPct - tg.zoneWidthPct / 2);
+              return `<div class="rhythm-target-zone" style="left:${leftPct.toFixed(1)}%;width:${tg.zoneWidthPct}%"></div>`;
+            })
+            .join("");
+        }
+      }
+
       function clearRoundTimers() {
         timers.forEach((id) => clearTimeout(id));
         timers = [];
@@ -5242,10 +6053,24 @@
         }
       }
 
-      function highlightBeat(idx) {
+      function highlightBeat(idx, isBlind = false) {
         document.querySelectorAll("#rhythmBeatsRow .beat-node").forEach((el) => {
-          el.classList.toggle("active-pulse", Number(el.dataset.beatIdx) === idx);
+          const bIdx = Number(el.dataset.beatIdx);
+          if (isBlind && bIdx >= 6) {
+            el.classList.remove("active-pulse");
+            el.classList.add("blind-dim");
+          } else {
+            el.classList.toggle("active-pulse", bIdx === idx);
+          }
         });
+      }
+
+      function markBeatHitDone(beatNum) {
+        const el = document.querySelector(`#rhythmBeatsRow .beat-node[data-beat-idx="${beatNum}"]`);
+        if (el) {
+          el.classList.remove("active-pulse", "blind-dim");
+          el.classList.add("hit-done");
+        }
       }
 
       function setFeedback(text, statusClass = "") {
@@ -5253,6 +6078,12 @@
         if (!box) return;
         box.className = "rhythm-feedback-box" + (statusClass ? " " + statusClass : "");
         box.textContent = text;
+      }
+
+      function toggleNextLevelBtn(show) {
+        const btn = document.getElementById("gameNextLevelBtn");
+        if (!btn) return;
+        btn.classList.toggle("show", Boolean(show && currentLevelIdx < LEVELS.length - 1));
       }
 
       function syncStartBtn(mode = "idle") {
@@ -5274,10 +6105,29 @@
 
       function tickBar() {
         if (!roundActive) return;
+        const lv = LEVELS[currentLevelIdx];
         const fill = document.getElementById("rhythmCursorFill");
         const elapsed = performance.now() - roundStartMs;
-        const pct = Math.min(100, Math.max(0, (elapsed / TOTAL_BAR_MS) * 100));
-        if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+        const pct = Math.min(100, Math.max(0, (elapsed / lv.totalMs) * 100));
+        if (fill) {
+          fill.style.width = `${pct.toFixed(1)}%`;
+          if (lv.blindAfterMs > 0 && elapsed >= lv.blindAfterMs) {
+            fill.classList.add("blind-fade");
+          }
+        }
+
+        // Kiểm tra nếu người chơi bỏ lỡ điểm gõ giữa bài quá 420ms
+        if (nextTargetCursor < lv.targets.length) {
+          const curTarget = lv.targets[nextTargetCursor];
+          if (elapsed > curTarget.ms + 430) {
+            roundActive = false;
+            clearRoundTimers();
+            syncStartBtn("retry");
+            setFeedback(SITE_DATA.ui[state.lang].gameMissLateMsg, "miss");
+            return;
+          }
+        }
+
         rafId = requestAnimationFrame(tickBar);
       }
 
@@ -5292,12 +6142,32 @@
           } catch (_) {}
           phraseGain = null;
         }
-        highlightBeat(0);
+        document.querySelectorAll("#rhythmBeatsRow .beat-node").forEach((el) => {
+          el.classList.remove("active-pulse", "hit-done", "blind-dim");
+        });
         const fill = document.getElementById("rhythmCursorFill");
-        if (fill) fill.style.width = "0%";
+        if (fill) {
+          fill.style.width = "0%";
+          fill.classList.remove("blind-fade");
+        }
+        toggleNextLevelBtn(false);
         syncStartBtn("idle");
         if (resetText) {
           setFeedback(SITE_DATA.ui[state.lang].gameIdleHint, "");
+        }
+      }
+
+      function selectLevel(idx) {
+        if (idx < 0 || idx >= LEVELS.length) return;
+        currentLevelIdx = idx;
+        stop(true);
+        renderLevelUI();
+      }
+
+      function nextLevel() {
+        if (currentLevelIdx < LEVELS.length - 1) {
+          selectLevel(currentLevelIdx + 1);
+          startRound();
         }
       }
 
@@ -5305,15 +6175,20 @@
         ModeAudioEngine.stop();
         InstrumentAudioEngine.stop();
         stop(false);
+        renderLevelUI();
 
         const ctx = getCtx();
         if (!ctx) return;
         ensureRealSongLangSlices(ctx);
 
+        const lv = LEVELS[currentLevelIdx];
         const t = SITE_DATA.ui[state.lang];
         roundActive = true;
+        nextTargetCursor = 0;
+        hitOffsets = [];
         roundStartMs = performance.now();
         syncStartBtn("playing");
+        toggleNextLevelBtn(false);
         setFeedback(t.gameListeningHint, "");
 
         phraseGain = ctx.createGain();
@@ -5321,42 +6196,89 @@
         phraseGain.connect(ctx.destination);
 
         const base = ctx.currentTime + 0.02;
-        // Câu đờn 4 nhịp dứt về chữ Hò (0.16s, 0.92s, 1.68s, 2.44s)
-        const notes = [
-          { t: 0.16, f: 392.00, dur: 1.1, bend: 0.4, beat: 1 }, // Nhịp 1: Xang
-          { t: 0.54, f: 493.88, dur: 0.7, bend: 0 },
-          { t: 0.92, f: 440.00, dur: 1.1, bend: 0, beat: 2 },   // Nhịp 2: Xê
-          { t: 1.30, f: 392.00, dur: 0.8, bend: 0 },
-          { t: 1.68, f: 329.63, dur: 1.1, bend: 0.35, beat: 3 },// Nhịp 3: Xự
-          { t: 2.08, f: 392.00, dur: 0.65, bend: 0 },
-          { t: 2.44, f: 293.66, dur: 1.7, bend: 0, beat: 4 },   // Nhịp 4 (Nhịp chót): HÒ!
-          { t: 2.45, f: 146.83, dur: 1.8, bend: 0 }
-        ];
-
-        notes.forEach((n) => {
-          playGameLuteNote(ctx, phraseGain, n.f, base + n.t, n.dur, 0.56, n.bend || 0);
+        lv.notes.forEach((n) => {
+          playGameLuteNote(ctx, phraseGain, n.f, base + n.t, n.dur, 0.56, n.bend || 0, n.vib || 0);
           if (n.beat) {
             timers.push(
               setTimeout(() => {
-                if (roundActive) highlightBeat(n.beat);
+                if (!roundActive) return;
+                const isBlindNow = lv.blindAfterMs > 0 && n.t * 1000 >= lv.blindAfterMs;
+                highlightBeat(n.beat, isBlindNow);
               }, n.t * 1000)
             );
           }
         });
 
+        if (lv.blindAfterMs > 0) {
+          timers.push(
+            setTimeout(() => {
+              if (roundActive) {
+                setFeedback(SITE_DATA.ui[state.lang].gameBlindListeningHint, "");
+              }
+            }, lv.blindAfterMs)
+          );
+        }
+
         rafId = requestAnimationFrame(tickBar);
 
-        // Nếu quá nhịp chót mà người chơi chưa bấm
         timers.push(
           setTimeout(() => {
             if (!roundActive) return;
             roundActive = false;
             clearRoundTimers();
-            highlightBeat(0);
             syncStartBtn("retry");
             setFeedback(SITE_DATA.ui[state.lang].gameMissLateMsg, "miss");
-          }, TOTAL_BAR_MS + 90)
+          }, lv.totalMs + 110)
         );
+      }
+
+      function finishSuccessfulRound() {
+        const lv = LEVELS[currentLevelIdx];
+        const t = SITE_DATA.ui[state.lang];
+        roundActive = false;
+        clearRoundTimers();
+        syncStartBtn("retry");
+
+        const avgMs = Math.round(
+          hitOffsets.reduce((s, v) => s + v, 0) / Math.max(1, hitOffsets.length)
+        );
+        const hitsText = `${hitOffsets.length}/${lv.targets.length}`;
+        let earnedStars = 1;
+        if (avgMs <= 165) earnedStars = 3;
+        else if (avgMs <= 290) earnedStars = 2;
+
+        if (earnedStars > levelStars[currentLevelIdx]) {
+          levelStars[currentLevelIdx] = earnedStars;
+        }
+
+        // Cập nhật sao trên thanh tab mà không xóa hiệu ứng ô vừa trúng
+        document.querySelectorAll(".rhythm-level-tab").forEach((tab, idx) => {
+          const stEl = tab.querySelector(".rl-stars");
+          if (stEl) stEl.textContent = starsString(levelStars[idx]);
+        });
+
+        if (earnedStars === 3) {
+          perfectScore += lv.targets.length;
+          const scEl = document.getElementById("gamePerfectCount");
+          if (scEl) scEl.textContent = String(perfectScore);
+          setFeedback(
+            t.gamePerfectMsg
+              .replace("{stars}", starsString(3))
+              .replace("{hits}", hitsText)
+              .replace("{ms}", String(avgMs)),
+            "perfect"
+          );
+        } else {
+          setFeedback(
+            t.gameGoodMsg
+              .replace("{stars}", starsString(earnedStars))
+              .replace("{hits}", hitsText)
+              .replace("{ms}", String(avgMs)),
+            "good"
+          );
+        }
+
+        toggleNextLevelBtn(currentLevelIdx < LEVELS.length - 1);
       }
 
       function tapPad() {
@@ -5373,27 +6295,36 @@
 
         if (!roundActive) return;
 
+        const lv = LEVELS[currentLevelIdx];
+        const curTarget = lv.targets[nextTargetCursor];
+        if (!curTarget) return;
+
         const elapsed = performance.now() - roundStartMs;
-        const delta = Math.round(elapsed - TARGET_MS);
+        const delta = Math.round(elapsed - curTarget.ms);
         const absMs = Math.abs(delta);
         const t = SITE_DATA.ui[state.lang];
 
-        roundActive = false;
-        clearRoundTimers();
-        syncStartBtn("retry");
-
-        if (absMs <= 175) {
-          perfectScore += 1;
-          const scEl = document.getElementById("gamePerfectCount");
-          if (scEl) scEl.textContent = String(perfectScore);
-          highlightBeat(4);
-          setFeedback(t.gamePerfectMsg.replace("{ms}", String(absMs)), "perfect");
-        } else if (absMs <= 370) {
-          const tpl = delta < 0 ? t.gameGoodEarlyMsg : t.gameGoodLateMsg;
-          setFeedback(tpl.replace("{ms}", String(absMs)), "good");
-        } else {
+        if (absMs > 410) {
+          // Gõ quá sớm (rơi vào nhịp ngoại) hoặc quá trễ
+          roundActive = false;
+          clearRoundTimers();
+          syncStartBtn("retry");
           const tpl = delta < 0 ? t.gameMissEarlyMsg : t.gameMissLateMsg;
           setFeedback(tpl.replace("{ms}", String(absMs)), "miss");
+          return;
+        }
+
+        // Gõ trúng điểm đích hiện tại!
+        hitOffsets.push(absMs);
+        markBeatHitDone(curTarget.beat);
+        nextTargetCursor += 1;
+
+        if (nextTargetCursor < lv.targets.length) {
+          // Còn điểm đích tiếp theo trong cùng màn chơi (Màn 2 & Màn 3)
+          const comboTpl = absMs <= 175 ? t.gameComboHit1 : t.gameComboGood1;
+          setFeedback(comboTpl.replace("{ms}", String(absMs)), absMs <= 175 ? "perfect" : "good");
+        } else {
+          finishSuccessfulRound();
         }
       }
 
@@ -5402,12 +6333,15 @@
         if (img && typeof INSTRUMENT_CUTOUTS !== "undefined" && INSTRUMENT_CUTOUTS["song-lang"]) {
           if (!img.getAttribute("src")) img.src = INSTRUMENT_CUTOUTS["song-lang"];
         }
+        renderLevelUI();
         if (!roundActive) {
           syncStartBtn("idle");
         }
       }
 
       return {
+        selectLevel,
+        nextLevel,
         startRound,
         tapPad,
         stop,
@@ -5416,7 +6350,7 @@
     })();
 
     /* =========================================================================
-       TÍNH NĂNG MỚI #5: THIỆP LƯU NIỆM SỐ & LỜI TRI ÂM (CANVAS 1080×1350 PNG)
+       TÍNH NĂNG MỚI #5: THIỆP LƯU NIỆM SỐ & CÂY TRI ÂM MIỆT VƯỜN CỒN THỚI SƠN
        ========================================================================= */
     const PostcardStudio = (function () {
       let presetIdx = 0;
@@ -5477,15 +6411,15 @@
         ctx.restore();
       }
 
-      function drawPostcard() {
-        const canvas = document.getElementById("postcardCanvas");
+      // Hàm dùng chung để vẽ bất kỳ tấm thiệp nào (cho cả khung tạo mới và cửa sổ mở thiệp trên cây)
+      function renderCardDataToCanvas(canvas, cardData) {
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
         const W = canvas.width;
         const H = canvas.height;
         const t = SITE_DATA.ui[state.lang];
 
-        const isWood = theme === "wood";
+        const isWood = cardData.theme === "wood";
         const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.36, 60, W * 0.5, H * 0.5, H * 0.78);
         if (isWood) {
           bgGrad.addColorStop(0, "#43281B");
@@ -5505,7 +6439,6 @@
         const textSub = isWood ? "#DFC8A7" : "#6E5240";
         const accentColor = isWood ? "#F0C97D" : "#9E3A4D";
 
-        // Viền kép truyền thống & hoa văn 4 góc
         ctx.strokeStyle = borderMain;
         ctx.lineWidth = 4;
         ctx.strokeRect(42, 42, W - 84, H - 84);
@@ -5518,13 +6451,11 @@
         drawCornerOrnament(ctx, 42, H - 42, 1, -1, borderMain);
         drawCornerOrnament(ctx, W - 42, H - 42, -1, -1, borderMain);
 
-        // Nhãn UNESCO phía trên
         ctx.textAlign = "center";
         ctx.fillStyle = accentColor;
         ctx.font = "700 20px 'Be Vietnam Pro', sans-serif";
         ctx.fillText(t.pcCanvasTopBadge, W / 2, 128);
 
-        // Tiêu đề chính
         ctx.fillStyle = textMain;
         ctx.font = "700 64px 'Cormorant Garamond', Georgia, serif";
         ctx.fillText(t.pcCanvasTitle, W / 2, 202);
@@ -5533,7 +6464,6 @@
         ctx.font = "400 25px 'Be Vietnam Pro', sans-serif";
         ctx.fillText(t.pcCanvasSub, W / 2, 248);
 
-        // Vầng trăng tròn (Đàn nguyệt) & sóng nước Cửu Long ở tâm thiệp
         const cx = W / 2;
         const cy = 515;
         const moonGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 195);
@@ -5571,27 +6501,20 @@
             ctx.restore();
           }
 
-          // Khung lời chúc tri âm
           const quoteTop = 775;
           ctx.fillStyle = accentColor;
           ctx.font = "700 76px 'Cormorant Garamond', Georgia, serif";
           ctx.fillText("“", W / 2, quoteTop);
 
-          const msgInput = document.getElementById("pcMessageInput");
-          const rawMsg =
-            (msgInput && msgInput.value.trim()) ||
-            SITE_DATA.postcardPresets[presetIdx].text[state.lang];
-
           ctx.fillStyle = textMain;
           ctx.font = "italic 600 36px 'Cormorant Garamond', Georgia, serif";
-          const lines = wrapLines(ctx, rawMsg, W - 220, 4);
+          const lines = wrapLines(ctx, cardData.message, W - 220, 4);
           let lineY = quoteTop + 42;
           lines.forEach((ln) => {
             ctx.fillText(ln, W / 2, lineY);
             lineY += 50;
           });
 
-          // Đường kẻ hoa văn ngăn cách
           const divY = Math.max(1035, lineY + 18);
           ctx.strokeStyle = borderSub;
           ctx.lineWidth = 2;
@@ -5600,25 +6523,42 @@
           ctx.lineTo(W / 2 + 140, divY);
           ctx.stroke();
 
-          // Tên người gửi
-          const nameInput = document.getElementById("pcNameInput");
-          const sender = (nameInput && nameInput.value.trim()) || t.pcDefaultSender;
           ctx.fillStyle = accentColor;
           ctx.font = "700 28px 'Be Vietnam Pro', sans-serif";
-          ctx.fillText(`${t.pcCanvasSenderPrefix} ${sender}`, W / 2, divY + 52);
+          ctx.fillText(`${t.pcCanvasSenderPrefix} ${cardData.sender}`, W / 2, divY + 52);
 
-          // Ngày tháng & Địa điểm chân thiệp
-          const now = new Date();
-          const dd = String(now.getDate()).padStart(2, "0");
-          const mm = String(now.getMonth() + 1).padStart(2, "0");
-          const yyyy = now.getFullYear();
           ctx.fillStyle = textSub;
           ctx.font = "500 23px 'Be Vietnam Pro', sans-serif";
-          ctx.fillText(`${t.pcCanvasLocation}  •  ${dd}/${mm}/${yyyy}`, W / 2, H - 122);
+          ctx.fillText(`${t.pcCanvasLocation}  •  ${cardData.date}`, W / 2, H - 122);
 
           ctx.font = "400 20px 'Be Vietnam Pro', sans-serif";
           ctx.fillText(t.siteTagline, W / 2, H - 84);
         });
+      }
+
+      function getCurrentDraftData() {
+        const t = SITE_DATA.ui[state.lang];
+        const msgInput = document.getElementById("pcMessageInput");
+        const nameInput = document.getElementById("pcNameInput");
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = now.getFullYear();
+
+        return {
+          sender: (nameInput && nameInput.value.trim()) || t.pcDefaultSender,
+          message:
+            (msgInput && msgInput.value.trim()) ||
+            SITE_DATA.postcardPresets[presetIdx].text[state.lang],
+          theme,
+          date: `${dd}/${mm}/${yyyy}`
+        };
+      }
+
+      function drawPostcard() {
+        const canvas = document.getElementById("postcardCanvas");
+        if (!canvas) return;
+        renderCardDataToCanvas(canvas, getCurrentDraftData());
       }
 
       function showToast(msg) {
@@ -5628,7 +6568,7 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           el.textContent = "";
-        }, 4000);
+        }, 4200);
       }
 
       function renderControls() {
@@ -5679,17 +6619,20 @@
         drawPostcard();
       }
 
-      function downloadPng() {
-        const canvas = document.getElementById("postcardCanvas");
+      function downloadCanvasAsPng(canvas, filename = "thiep-tri-am-con-thoi-son.png") {
         if (!canvas) return;
-        const t = SITE_DATA.ui[state.lang];
         const link = document.createElement("a");
-        link.download = "thiep-tri-am-con-thoi-son.png";
+        link.download = filename;
         link.href = canvas.toDataURL("image/png");
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showToast(t.pcSavedToast);
+      }
+
+      function downloadPng() {
+        const canvas = document.getElementById("postcardCanvas");
+        downloadCanvasAsPng(canvas);
+        showToast(SITE_DATA.ui[state.lang].pcSavedToast);
       }
 
       function sharePostcard() {
@@ -5727,8 +6670,204 @@
         setTheme,
         markCustomEdited,
         drawPostcard,
+        renderCardDataToCanvas,
+        getCurrentDraftData,
+        downloadCanvasAsPng,
         downloadPng,
-        sharePostcard
+        sharePostcard,
+        showToast
+      };
+    })();
+
+    /* =========================================================================
+       CÂY TRI ÂM CỒN THỚI SƠN (TREO THIỆP TRÊN NHÁNH CÂY & SỔ ĐỌC NGHỆ NHÂN)
+       ========================================================================= */
+    const TributeTree = (function () {
+      const STORAGE_KEY = "ghtd_tribute_tree_wishes_v1";
+      let userWishes = [];
+      let branchPage = 0;
+      let justHungId = null;
+
+      // 8 vị trí nhánh cành tự nhiên trên SVG Cây cổ thụ (x%, y%)
+      const BRANCH_SLOTS = [
+        { left: 49, top: 20 }, // Nhánh trung tâm cao nhất (ưu tiên treo thiệp mới vừa gửi!)
+        { left: 31, top: 21 },
+        { left: 69, top: 21 },
+        { left: 16, top: 29 },
+        { left: 84, top: 29 },
+        { left: 36, top: 43 },
+        { left: 65, top: 43 },
+        { left: 20, top: 60 }
+      ];
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) userWishes = parsed;
+          }
+        } catch (_) {}
+      }
+
+      function saveUserWishes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(userWishes.slice(0, 40)));
+        } catch (_) {}
+      }
+
+      function getAllNormalizedWishes() {
+        const seeds = SITE_DATA.initialTreeWishes.map((w) => ({
+          id: w.id,
+          sender: w.sender[state.lang],
+          message: w.message[state.lang],
+          theme: w.theme,
+          date: w.date,
+          isSeed: true
+        }));
+        return [...userWishes, ...seeds];
+      }
+
+      // Chuông gió đàn tranh 2 nốt thanh thoát khi treo thiệp thành công lên cây
+      function playHangChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const notes = [587.33, 880.0];
+          notes.forEach((f, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            const w = ctx.currentTime + idx * 0.11;
+            o.type = "sine";
+            o.frequency.setValueAtTime(f, w);
+            g.gain.setValueAtTime(0.001, w);
+            g.gain.linearRampToValueAtTime(0.22, w + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0008, w + 0.85);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(w);
+            o.stop(w + 0.86);
+          });
+          setTimeout(() => {
+            if (ctx.close) ctx.close();
+          }, 1200);
+        } catch (_) {}
+      }
+
+      function hangCurrentPostcard() {
+        const draft = PostcardStudio.getCurrentDraftData();
+        const newWish = {
+          id: "wish-" + Date.now(),
+          sender: draft.sender,
+          message: draft.message,
+          theme: draft.theme,
+          date: draft.date,
+          isSeed: false
+        };
+        userWishes.unshift(newWish);
+        saveUserWishes();
+        branchPage = 0;
+        justHungId = newWish.id;
+
+        PostcardStudio.showToast(SITE_DATA.ui[state.lang].pcHungToast);
+        playHangChime();
+        render();
+
+        const treeEl = document.getElementById("tributeTreeCard");
+        if (treeEl) {
+          treeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function render() {
+        const t = SITE_DATA.ui[state.lang];
+        const all = getAllNormalizedWishes();
+
+        const countEl = document.getElementById("treeTotalCountText");
+        if (countEl) {
+          countEl.textContent = t.treeCountTpl.replace("{n}", String(all.length));
+        }
+
+        const perTree = BRANCH_SLOTS.length;
+        const totalPages = Math.max(1, Math.ceil(all.length / perTree));
+        if (branchPage >= totalPages) branchPage = 0;
+
+        const slice = all.slice(branchPage * perTree, (branchPage + 1) * perTree);
+        const layer = document.getElementById("treeTagsLayer");
+        if (layer) {
+          layer.innerHTML = slice
+            .map((w, idx) => {
+              const slot = BRANCH_SLOTS[idx];
+              const isJustHung = w.id === justHungId ? "just-hung" : "";
+              const themeClass = w.theme === "wood" ? "theme-wood" : "theme-lotus";
+              const delay = ((idx * 0.55) % 3.2).toFixed(2);
+              return `
+                <button
+                  type="button"
+                  class="tree-hanging-tag ${themeClass} ${isJustHung}"
+                  style="left:${slot.left}%;top:${slot.top}%;--sway-delay:${delay}s"
+                  data-open-wish="${escapeHtml(w.id)}"
+                >
+                  <div class="tag-sender">🏮 ${escapeHtml(w.sender)}</div>
+                  <div class="tag-snippet">“${escapeHtml(w.message)}”</div>
+                </button>
+              `;
+            })
+            .join("");
+        }
+
+        const pager = document.getElementById("treeBranchPager");
+        if (pager) {
+          if (totalPages > 1) {
+            pager.innerHTML = `
+              <button type="button" class="pc-preset-chip" data-tree-page="${(branchPage - 1 + totalPages) % totalPages}">‹</button>
+              <span style="font-weight:700;padding:0 6px">${escapeHtml(
+                t.treeBranchPageTpl
+                  .replace("{cur}", String(branchPage + 1))
+                  .replace("{total}", String(totalPages))
+              )}</span>
+              <button type="button" class="pc-preset-chip" data-tree-page="${(branchPage + 1) % totalPages}">›</button>
+            `;
+          } else {
+            pager.innerHTML = "";
+          }
+        }
+
+        // Sổ Tri Âm chữ lớn cho Nghệ nhân & Du khách đọc trực tiếp
+        const gbGrid = document.getElementById("artisanGuestbookGrid");
+        if (gbGrid) {
+          gbGrid.innerHTML = all
+            .slice(0, 10)
+            .map((w) => {
+              const themeClass = w.theme === "wood" ? "theme-wood" : "";
+              return `
+                <article class="guestbook-note-card ${themeClass}" data-open-wish="${escapeHtml(w.id)}">
+                  <p class="gb-quote">“${escapeHtml(w.message)}”</p>
+                  <div class="gb-meta">
+                    <span class="gb-sender">🏮 ${escapeHtml(w.sender)}</span>
+                    <span>${escapeHtml(w.date)}</span>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      function setPage(p) {
+        justHungId = null;
+        branchPage = Number(p) || 0;
+        render();
+      }
+
+      loadSaved();
+
+      return {
+        render,
+        hangCurrentPostcard,
+        getAllNormalizedWishes,
+        setPage
       };
     })();
 
@@ -5897,6 +7036,41 @@
             </div>
           </div>
         `;
+      } else if (type === "tribute-card") {
+        const allWishes = TributeTree.getAllNormalizedWishes();
+        const idx = allWishes.findIndex((w) => w.id === id);
+        const wish = idx >= 0 ? allWishes[idx] : allWishes[0];
+        if (!wish) return;
+        const curIdx = idx >= 0 ? idx : 0;
+        const prevWish = allWishes[(curIdx - 1 + allWishes.length) % allWishes.length];
+        const nextWish = allWishes[(curIdx + 1) % allWishes.length];
+
+        titleEl.textContent = `${t.modalWishTitle} (${curIdx + 1}/${allWishes.length})`;
+
+        bodyEl.innerHTML = `
+          <div style="display:flex;justify-content:center">
+            <div class="postcard-canvas-frame" style="max-width:300px">
+              <canvas id="modalWishCanvas" width="1080" height="1350"></canvas>
+            </div>
+          </div>
+          <div class="detail-row" style="border-left:4px solid var(--lotus-primary)">
+            <div class="detail-label">🏮 ${escapeHtml(wish.sender)} • ${escapeHtml(wish.date)}</div>
+            <div class="detail-value" style="font-size:1.12rem;line-height:1.65;margin-top:4px">“${escapeHtml(wish.message)}”</div>
+          </div>
+          <div class="modal-card-nav">
+            <button type="button" class="btn-secondary" data-open-wish="${escapeHtml(prevWish.id)}">${escapeHtml(t.modalPrevWish)}</button>
+            <button type="button" class="btn-secondary" data-open-wish="${escapeHtml(nextWish.id)}">${escapeHtml(t.modalNextWish)}</button>
+          </div>
+          <button type="button" class="btn-primary" id="modalDownloadWishBtn" style="width:100%">
+            ⬇ ${escapeHtml(t.pcDownloadBtn)}
+          </button>
+        `;
+
+        const mCanvas = document.getElementById("modalWishCanvas");
+        PostcardStudio.renderCardDataToCanvas(mCanvas, wish);
+        document.getElementById("modalDownloadWishBtn").addEventListener("click", () => {
+          PostcardStudio.downloadCanvasAsPng(mCanvas, `thiep-tri-am-${wish.id}.png`);
+        });
       }
 
       modal.classList.add("open");
@@ -5973,6 +7147,7 @@
       renderVideos();
       SongLangRhythmGame.syncAssetsAndLang();
       PostcardStudio.renderControls();
+      TributeTree.render();
 
       if (state.activeModal) {
         openModal(state.activeModal.type, state.activeModal.id);
@@ -6028,15 +7203,31 @@
         if (gc) gc.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
+      document.getElementById("artisanJumpTreeBtn").addEventListener("click", () => {
+        navigateTo("home", true);
+        const tr = document.getElementById("tributeTreeCard");
+        if (tr) tr.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
       document.getElementById("artisanJumpPostcardBtn").addEventListener("click", () => {
         navigateTo("home", true);
         const pc = document.getElementById("postcardStudioCard");
         if (pc) pc.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
-      // Sự kiện Mini-game gõ Song lang
+      document.getElementById("writeAnotherWishBtn").addEventListener("click", () => {
+        const pc = document.getElementById("postcardStudioCard");
+        if (pc) pc.scrollIntoView({ behavior: "smooth", block: "start" });
+        const nameEl = document.getElementById("pcNameInput");
+        if (nameEl) setTimeout(() => nameEl.focus(), 420);
+      });
+
+      // Sự kiện Mini-game gõ Song lang (3 màn chơi)
       document.getElementById("gameStartPhraseBtn").addEventListener("click", () => {
         SongLangRhythmGame.startRound();
+      });
+      document.getElementById("gameNextLevelBtn").addEventListener("click", () => {
+        SongLangRhythmGame.nextLevel();
       });
       document.getElementById("gameSongLangPad").addEventListener("pointerdown", (e) => {
         e.preventDefault();
@@ -6049,7 +7240,10 @@
         }
       });
 
-      // Sự kiện tạo & tải Thiệp lưu niệm số
+      // Sự kiện tạo, treo cây & tải Thiệp lưu niệm số
+      document.getElementById("pcHangOnTreeBtn").addEventListener("click", () => {
+        TributeTree.hangCurrentPostcard();
+      });
       document.getElementById("pcNameInput").addEventListener("input", () => {
         PostcardStudio.drawPostcard();
       });
@@ -6099,6 +7293,24 @@
             state.videoCategory = "all";
             navigateTo("videos");
           }
+          return;
+        }
+
+        const gameLvBtn = e.target.closest("[data-game-level]");
+        if (gameLvBtn) {
+          SongLangRhythmGame.selectLevel(Number(gameLvBtn.dataset.gameLevel));
+          return;
+        }
+
+        const openWishBtn = e.target.closest("[data-open-wish]");
+        if (openWishBtn) {
+          openModal("tribute-card", openWishBtn.dataset.openWish);
+          return;
+        }
+
+        const treePageBtn = e.target.closest("[data-tree-page]");
+        if (treePageBtn) {
+          TributeTree.setPage(Number(treePageBtn.dataset.treePage));
           return;
         }
 
