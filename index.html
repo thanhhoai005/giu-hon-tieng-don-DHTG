@@ -3045,9 +3045,12 @@
             <h2 class="section-title" style="margin-bottom:6px" data-i18n="treeTitle">Cây Tri Âm Cồn Thới Sơn</h2>
             <p class="section-desc" data-i18n="treeDesc"></p>
           </div>
-          <div class="tree-count-badge">
-            <span>🌳</span>
-            <span id="treeTotalCountText"></span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="tree-count-badge">
+              <span>🌳</span>
+              <span id="treeTotalCountText"></span>
+            </div>
+            <button type="button" class="pc-preset-chip" id="treeRefreshCloudBtn" data-i18n="treeRefreshBtn">↻ Tải thiệp mới</button>
           </div>
         </div>
 
@@ -3300,6 +3303,12 @@
      * =========================================================================
      */
     const SITE_DATA = {
+      // =========================================================================
+      // KẾT NỐI GOOGLE SHEETS LƯU VĨNH VIỄN CÂY TRI ÂM
+      // Dán đường dẫn Web App Google Apps Script (dạng https://script.google.com/macros/s/.../exec) vào giữa dấu ngoặc kép bên dưới:
+      // =========================================================================
+      tributeTreeSheetApiUrl: "https://script.google.com/macros/s/AKfycby09mOP9vj34VE4A6C4zqsj6IBnz1eYnfjcXEcP3HqE67JqaeuYTiqEh9k5rxB4N_gW/exec",
+
       // 1. NHÃN GIAO DIỆN & TRANG CHỦ
       ui: {
         vi: {
@@ -3428,6 +3437,9 @@
           treeTitle: "Cây Tri Âm Cồn Thới Sơn",
           treeDesc: "Mỗi tấm thiệp treo trên cành là một lời cảm ơn ấm áp gửi đến những nghệ nhân miệt vườn. Chạm vào bất kỳ thẻ nào trên cây để mở đọc trọn vẹn tấm thiệp.",
           treeCountTpl: "{n} lời tri âm trên cây",
+          treeRefreshBtn: "↻ Cập nhật thiệp mới",
+          treeSyncingToast: "☁️ Đang lưu thiệp vĩnh viễn vào Google Sheets...",
+          treeSyncedToast: "✓ Đã lưu vĩnh viễn lên Cây Tri Âm (Google Sheets) – mọi người đều đọc được!",
           treeClickHint: "💡 Chạm vào bất kỳ tấm thiệp nào đang đung đưa trên nhánh cây để mở đọc to, rõ nét.",
           treeBranchPageTpl: "Nhánh {cur}/{total}",
           guestbookTitle: "📖 Sổ Tri Âm chữ lớn (Dành cho Nghệ nhân & Mọi người cùng đọc)",
@@ -3584,6 +3596,9 @@
           treeTitle: "Thới Sơn Tribute Tree",
           treeDesc: "Every card swaying on these branches holds a heartfelt wish for the local artisans. Tap any hanging tag to open and read the full postcard.",
           treeCountTpl: "{n} tributes on the tree",
+          treeRefreshBtn: "↻ Refresh Cards",
+          treeSyncingToast: "☁️ Saving your tribute permanently to Google Sheets...",
+          treeSyncedToast: "✓ Permanently saved to the Tribute Tree (Google Sheets) for everyone to read!",
           treeClickHint: "💡 Tap any swaying card on the tree branches to open and read it in full view.",
           treeBranchPageTpl: "Branch {cur}/{total}",
           guestbookTitle: "📖 Large-Print Tribute Book (For Artisans & Visitors to Read Together)",
@@ -6680,11 +6695,12 @@
     })();
 
     /* =========================================================================
-       CÂY TRI ÂM CỒN THỚI SƠN (TREO THIỆP TRÊN NHÁNH CÂY & SỔ ĐỌC NGHỆ NHÂN)
+       CÂY TRI ÂM CỒN THỚI SƠN (LƯU VĨNH VIỄN QUA GOOGLE SHEETS + ĐỒNG BỘ MỌI MÁY)
        ========================================================================= */
     const TributeTree = (function () {
       const STORAGE_KEY = "ghtd_tribute_tree_wishes_v1";
       let userWishes = [];
+      let cloudWishes = [];
       let branchPage = 0;
       let justHungId = null;
 
@@ -6700,6 +6716,10 @@
         { left: 20, top: 60 }
       ];
 
+      function getApiUrl() {
+        return (SITE_DATA.tributeTreeSheetApiUrl || "").trim();
+      }
+
       function loadSaved() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -6712,11 +6732,29 @@
 
       function saveUserWishes() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(userWishes.slice(0, 40)));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(userWishes.slice(0, 60)));
         } catch (_) {}
       }
 
       function getAllNormalizedWishes() {
+        const seen = new Set();
+        const merged = [];
+
+        // Ưu tiên thiệp vừa gửi & thiệp từ Google Sheets (mới nhất lên đầu), khử trùng lặp theo id
+        const combinedReal = [...userWishes, ...cloudWishes];
+        combinedReal.forEach((w) => {
+          if (!w || !w.id || seen.has(w.id)) return;
+          seen.add(w.id);
+          merged.push({
+            id: String(w.id),
+            sender: String(w.sender || ""),
+            message: String(w.message || ""),
+            theme: w.theme === "wood" ? "wood" : "lotus",
+            date: String(w.date || ""),
+            isSeed: false
+          });
+        });
+
         const seeds = SITE_DATA.initialTreeWishes.map((w) => ({
           id: w.id,
           sender: w.sender[state.lang],
@@ -6725,7 +6763,40 @@
           date: w.date,
           isSeed: true
         }));
-        return [...userWishes, ...seeds];
+        seeds.forEach((s) => {
+          if (!seen.has(s.id)) merged.push(s);
+        });
+
+        return merged;
+      }
+
+      function fetchCloudWishes(showToastOnDone = false) {
+        const apiUrl = getApiUrl();
+        if (!apiUrl) return Promise.resolve();
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        return fetch(`${apiUrl}${sep}t=${Date.now()}`, { method: "GET" })
+          .then((res) => res.json())
+          .then((data) => {
+            const list = Array.isArray(data) ? data : (data && Array.isArray(data.wishes) ? data.wishes : []);
+            cloudWishes = list
+              .filter((row) => row && row.message)
+              .map((row, idx) => ({
+                id: String(row.id || `sheet-${idx}`),
+                sender: String(row.sender || SITE_DATA.ui[state.lang].pcDefaultSender),
+                message: String(row.message),
+                theme: row.theme === "wood" ? "wood" : "lotus",
+                date: String(row.date || "")
+              }));
+            // Xóa các bản tạm local đã đồng bộ thành công trên Google Sheets
+            const cloudIds = new Set(cloudWishes.map((c) => c.id));
+            userWishes = userWishes.filter((u) => !cloudIds.has(u.id));
+            saveUserWishes();
+            render();
+            if (showToastOnDone) {
+              PostcardStudio.showToast(`✓ ${SITE_DATA.ui[state.lang].treeCountTpl.replace("{n}", String(getAllNormalizedWishes().length))}`);
+            }
+          })
+          .catch(() => {});
       }
 
       // Chuông gió đàn tranh 2 nốt thanh thoát khi treo thiệp thành công lên cây
@@ -6756,9 +6827,10 @@
       }
 
       function hangCurrentPostcard() {
+        const t = SITE_DATA.ui[state.lang];
         const draft = PostcardStudio.getCurrentDraftData();
         const newWish = {
-          id: "wish-" + Date.now(),
+          id: "wish-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
           sender: draft.sender,
           message: draft.message,
           theme: draft.theme,
@@ -6770,13 +6842,32 @@
         branchPage = 0;
         justHungId = newWish.id;
 
-        PostcardStudio.showToast(SITE_DATA.ui[state.lang].pcHungToast);
         playHangChime();
         render();
 
         const treeEl = document.getElementById("tributeTreeCard");
         if (treeEl) {
           treeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        const apiUrl = getApiUrl();
+        if (apiUrl) {
+          PostcardStudio.showToast(t.treeSyncingToast);
+          // Dùng text/plain để vượt qua preflight CORS của Google Apps Script Web App
+          fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(newWish)
+          })
+            .then(() => {
+              PostcardStudio.showToast(t.treeSyncedToast);
+              setTimeout(() => fetchCloudWishes(false), 1200);
+            })
+            .catch(() => {
+              PostcardStudio.showToast(t.pcHungToast);
+            });
+        } else {
+          PostcardStudio.showToast(t.pcHungToast);
         }
       }
 
@@ -6867,6 +6958,7 @@
         render,
         hangCurrentPostcard,
         getAllNormalizedWishes,
+        fetchCloudWishes,
         setPage
       };
     })();
@@ -7244,6 +7336,9 @@
       document.getElementById("pcHangOnTreeBtn").addEventListener("click", () => {
         TributeTree.hangCurrentPostcard();
       });
+      document.getElementById("treeRefreshCloudBtn").addEventListener("click", () => {
+        TributeTree.fetchCloudWishes(true);
+      });
       document.getElementById("pcNameInput").addEventListener("input", () => {
         PostcardStudio.drawPostcard();
       });
@@ -7506,6 +7601,7 @@
       renderAll();
       navigateTo(state.currentPage, true);
       initEvents();
+      TributeTree.fetchCloudWishes(false);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => PostcardStudio.drawPostcard());
       }
